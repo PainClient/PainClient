@@ -1,0 +1,522 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAINCLIENT | Official Client</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #050b12;
+    --panel: #0a1520;
+    --cyan: #00f5e5;
+    --text: #eaf7ff;
+    --muted: #8295a5;
+    --line: #143442;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, sans-serif;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse at 70% 15%, #00e5dd12, transparent 35%),
+        radial-gradient(ellipse at 15% 65%, #007fbb12, transparent 35%);
+}
+
+nav {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    background: #050b12ee;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font: 900 22px Orbitron, sans-serif;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.links {
+    display: flex;
+    gap: 25px;
+}
+
+.links a {
+    color: var(--muted);
+    font: 12px "Share Tech Mono", monospace;
+    text-decoration: none;
+}
+
+.links a:hover {
+    color: var(--cyan);
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 25px;
+    background: var(--cyan);
+    color: #031117;
+    font: 700 12px "Share Tech Mono", monospace;
+    text-decoration: none;
+    border: 1px solid var(--cyan);
+    transition: .2s;
+}
+
+.btn:hover {
+    background: #aafff8;
+    box-shadow: 0 0 25px #00f5e544;
+    transform: translateY(-2px);
+}
+
+.btn.outline {
+    background: transparent;
+    color: var(--cyan);
+}
+
+.hero {
+    min-height: 650px;
+    padding: 100px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.tag {
+    font: 12px "Share Tech Mono", monospace;
+    color: var(--cyan);
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font: 900 clamp(45px, 7vw, 85px)/1.1 Orbitron, sans-serif;
+}
+
+h1 span {
+    color: var(--cyan);
+}
+
+.hero p {
+    max-width: 550px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin: 25px 0 35px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.preview {
+    position: relative;
+}
+
+.preview img {
+    width: 100%;
+    display: block;
+    border: 1px solid #00f5e544;
+    box-shadow: 0 0 45px #00f5e510;
+}
+
+.preview-label {
+    position: absolute;
+    bottom: -15px;
+    left: 20px;
+    background: #071019;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    padding: 10px 15px;
+    font: 12px "Share Tech Mono", monospace;
+}
+
+section {
+    padding: 90px 7%;
+    max-width: 1450px;
+    margin: auto;
+}
+
+.section-tag {
+    color: var(--cyan);
+    font: 12px "Share Tech Mono", monospace;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font: 700 clamp(28px, 4vw, 43px) Orbitron, sans-serif;
+    margin-bottom: 20px;
+}
+
+.section-desc {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 650px;
+    margin-bottom: 40px;
+}
+
+.versions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.version {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 30px;
+    transition: .2s;
+}
+
+.version:hover {
+    border-color: var(--cyan);
+}
+
+.version small {
+    color: var(--cyan);
+    font: 12px "Share Tech Mono", monospace;
+}
+
+.version h3 {
+    font: 700 30px Orbitron, sans-serif;
+    margin: 20px 0;
+}
+
+.version p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 30px;
+    transition: .2s;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+    border-color: var(--cyan);
+}
+
+.feature .number {
+    color: var(--cyan);
+    font: 13px "Share Tech Mono", monospace;
+}
+
+.feature h3 {
+    margin: 20px 0 12px;
+}
+
+.feature p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.showcase {
+    max-width: none;
+    background: #07111a;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.showcase-inner {
+    max-width: 1300px;
+    margin: auto;
+}
+
+.showcase img {
+    width: 100%;
+    border: 1px solid #00f5e544;
+    display: block;
+}
+
+.team {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.person {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 35px;
+}
+
+.person small {
+    color: var(--cyan);
+    font: 12px "Share Tech Mono", monospace;
+}
+
+.person h3 {
+    font: 700 27px Orbitron, sans-serif;
+    margin: 20px 0;
+}
+
+.person p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.download {
+    text-align: center;
+    background: radial-gradient(ellipse at center, #00f5e511, transparent 60%);
+}
+
+.download p {
+    color: var(--muted);
+    margin: 25px 0;
+}
+
+footer {
+    border-top: 1px solid var(--line);
+    padding: 35px 7%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: var(--muted);
+    font: 12px "Share Tech Mono", monospace;
+}
+
+footer span {
+    color: var(--cyan);
+}
+
+@media(max-width: 850px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .features {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .links {
+        display: none;
+    }
+}
+
+@media(max-width: 550px) {
+    .features,
+    .versions,
+    .team {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 70px 5%;
+    }
+
+    .hero {
+        padding: 70px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">PAIN<span>CLIENT</span></div>
+
+    <div class="links">
+        <a href="#versions">VERSIONS</a>
+        <a href="#features">FEATURES</a>
+        <a href="#showcase">SHOWCASE</a>
+        <a href="#team">TEAM</a>
+    </div>
+
+    <a href="#download" class="btn">GET CLIENT</a>
+</nav>
+
+<header class="hero">
+    <div>
+        <div class="tag">// THE NEXT LEVEL OF MINECRAFT</div>
+
+        <h1>PLAY YOUR<br><span>OWN WAY.</span></h1>
+
+        <p>
+            Meet PAINCLIENT — a custom Minecraft client
+            experience created for 6ixxpain and developed
+            by duckism7. A sleek launcher, a distinctive
+            look, and your game ready to launch.
+        </p>
+
+        <div class="buttons">
+            <a href="#download" class="btn">DOWNLOAD CLIENT</a>
+            <a href="#showcase" class="btn outline">VIEW SHOWCASE</a>
+        </div>
+    </div>
+
+    <div class="preview">
+        <img src="showcase.webp" alt="PAINCLIENT Launcher Screenshot">
+        <div class="preview-label">PAINCLIENT // v2.2.0</div>
+    </div>
+</header>
+
+<section id="versions">
+    <div class="section-tag">// COMPATIBILITY</div>
+    <h2 class="section-title">SUPPORTED VERSIONS</h2>
+
+    <p class="section-desc">
+        Select your Minecraft version and get ready to play.
+    </p>
+
+    <div class="versions">
+        <div class="version">
+            <small>AVAILABLE VERSION</small>
+            <h3>1.21.2</h3>
+            <p>Minecraft Java Edition</p>
+        </div>
+
+        <div class="version">
+            <small>AVAILABLE VERSION</small>
+            <h3>26.4.1</h3>
+            <p>Minecraft Java Edition</p>
+        </div>
+    </div>
+</section>
+
+<section id="features">
+    <div class="section-tag">// BUILT FOR THE EXPERIENCE</div>
+    <h2 class="section-title">CLIENT FEATURES</h2>
+
+    <p class="section-desc">
+        A custom launcher with a sleek interface,
+        organized profiles, and a unique identity.
+    </p>
+
+    <div class="features">
+        <div class="feature">
+            <div class="number">01 / LAUNCH</div>
+            <h3>Quick Launch</h3>
+            <p>Launch your selected Minecraft profile from a dedicated launcher screen.</p>
+        </div>
+
+        <div class="feature">
+            <div class="number">02 / MODS</div>
+            <h3>Mod Support</h3>
+            <p>Browse and manage your client mods in one convenient place.</p>
+        </div>
+
+        <div class="feature">
+            <div class="number">03 / STYLE</div>
+            <h3>Custom Look</h3>
+            <p>A dark launcher theme with bright cyan accents and PAINCLIENT branding.</p>
+        </div>
+
+        <div class="feature">
+            <div class="number">04 / PROFILES</div>
+            <h3>Profiles</h3>
+            <p>Keep your launcher setups organized with dedicated profiles.</p>
+        </div>
+
+        <div class="feature">
+            <div class="number">05 / COSMETICS</div>
+            <h3>Skins & Capes</h3>
+            <p>Dedicated sections for your Minecraft skins and capes.</p>
+        </div>
+
+        <div class="feature">
+            <div class="number">06 / COMMUNITY</div>
+            <h3>Made for 6ixxpain</h3>
+            <p>A Minecraft client project built around the streamer and community.</p>
+        </div>
+    </div>
+</section>
+
+<section class="showcase" id="showcase">
+    <div class="showcase-inner">
+        <div class="section-tag">// FIRST LOOK</div>
+        <h2 class="section-title">THE PAINCLIENT LAUNCHER</h2>
+
+        <p class="section-desc">
+            Take a look at the launcher interface featuring
+            the duckism7 character preview and Fabric profile.
+        </p>
+
+        <img src="showcase.webp" alt="PAINCLIENT v2.2.0 Launcher Showcase">
+    </div>
+</section>
+
+<section id="team">
+    <div class="section-tag">// THE PEOPLE BEHIND IT</div>
+    <h2 class="section-title">BUILT BY THE TEAM</h2>
+
+    <div class="team">
+        <div class="person">
+            <small>DEVELOPER</small>
+            <h3>duckism7</h3>
+            <p>Building and developing the PAINCLIENT launcher and client project.</p>
+        </div>
+
+        <div class="person">
+            <small>CREATOR / STREAMER</small>
+            <h3>6ixxpain</h3>
+            <p>The streamer behind the project and its community-focused vision.</p>
+        </div>
+    </div>
+</section>
+
+<section class="download" id="download">
+    <div class="section-tag">// READY WHEN YOU ARE</div>
+    <h2 class="section-title">ENTER THE PAIN ERA.</h2>
+
+    <p>Download link coming soon. Follow 6ixxpain for release updates.</p>
+
+    <a href="#" class="btn"
+       onclick="alert('Official download link has not been added yet.'); return false;">
+       DOWNLOAD — COMING SOON
+    </a>
+</section>
+
+<footer>
+    <div>© 2026 <span>PAINCLIENT</span></div>
+    <div>DEVELOPED BY DUCKISM7 · FOR 6IXXPAIN</div>
+    <div>MINECRAFT IS A TRADEMARK OF MOJANG</div>
+</footer>
+
+</body>
+</html>
+
