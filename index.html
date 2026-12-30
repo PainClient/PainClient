@@ -378,6 +378,41 @@ footer span {
     .launch-date { margin: 0 5% 20px; padding: 35px 5%; }
 }
 
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: clamp(10px, 3vw, 24px);
+    flex-wrap: wrap;
+    margin: 24px auto 8px;
+}
+.countdown-unit {
+    min-width: 78px;
+    padding: 16px 12px;
+    background: rgba(0, 245, 229, 0.06);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 0 18px rgba(0, 245, 229, 0.06);
+}
+.countdown-unit strong {
+    display: block;
+    color: var(--cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2.1rem);
+}
+.countdown-unit span {
+    color: var(--muted);
+    font-size: .72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+#countdown-status {
+    color: var(--cyan);
+    font-family: 'Share Tech Mono', monospace;
+    letter-spacing: 2px;
+    margin-top: 14px;
+}
+
 </style>
 </head>
 
@@ -425,6 +460,13 @@ footer span {
     <div class="section-tag">// OFFICIAL LAUNCH</div>
     <h2>COMING 1/12/27</h2>
     <p>THE PAIN ERA STARTS SOON.</p>
+    <div class="countdown" id="countdown" aria-label="Countdown to January 12, 2027">
+        <div class="countdown-unit"><strong id="days">--</strong><span>Days</span></div>
+        <div class="countdown-unit"><strong id="hours">--</strong><span>Hours</span></div>
+        <div class="countdown-unit"><strong id="minutes">--</strong><span>Minutes</span></div>
+        <div class="countdown-unit"><strong id="seconds">--</strong><span>Seconds</span></div>
+    </div>
+    <div id="countdown-status" aria-live="polite">COUNTING DOWN TO LAUNCH</div>
 </div>
 
 <section id="versions">
@@ -599,6 +641,38 @@ footer span {
         if (!target || target.contains(event.relatedTarget)) return;
         playHoverTick();
     });
+})();
+</script>
+
+
+
+<script>
+(() => {
+    // Launch date is midnight on January 12, 2027, using the visitor's local time.
+    const launchDate = new Date(2027, 0, 12, 0, 0, 0).getTime();
+    const fields = {
+        days: document.getElementById("days"),
+        hours: document.getElementById("hours"),
+        minutes: document.getElementById("minutes"),
+        seconds: document.getElementById("seconds")
+    };
+    const status = document.getElementById("countdown-status");
+
+    function updateCountdown() {
+        const remaining = launchDate - Date.now();
+        if (remaining <= 0) {
+            Object.values(fields).forEach(field => field.textContent = "00");
+            status.textContent = "PAINCLIENT IS NOW LIVE";
+            return;
+        }
+        const secondsTotal = Math.floor(remaining / 1000);
+        fields.days.textContent = String(Math.floor(secondsTotal / 86400)).padStart(2, "0");
+        fields.hours.textContent = String(Math.floor((secondsTotal % 86400) / 3600)).padStart(2, "0");
+        fields.minutes.textContent = String(Math.floor((secondsTotal % 3600) / 60)).padStart(2, "0");
+        fields.seconds.textContent = String(secondsTotal % 60).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
 })();
 </script>
 
