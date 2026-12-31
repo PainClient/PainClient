@@ -1,0 +1,684 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAINCLIENT | Official Client</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #050b12;
+    --panel: #0a1520;
+    --cyan: #00f5e5;
+    --text: #eaf7ff;
+    --muted: #8295a5;
+    --line: #143442;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, sans-serif;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse at 70% 15%, #00e5dd12, transparent 35%),
+        radial-gradient(ellipse at 15% 65%, #007fbb12, transparent 35%);
+}
+
+nav {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    background: #050b12ee;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font: 900 22px Orbitron, sans-serif;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.links {
+    display: flex;
+    gap: 25px;
+}
+
+.links a {
+    color: var(--muted);
+    font: 12px "Share Tech Mono", monospace;
+    text-decoration: none;
+}
+
+.links a:hover {
+    color: var(--cyan);
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 25px;
+    background: var(--cyan);
+    color: #031117;
+    font: 700 12px "Share Tech Mono", monospace;
+    text-decoration: none;
+    border: 1px solid var(--cyan);
+    transition: .2s;
+}
+
+.btn:hover {
+    background: #aafff8;
+    box-shadow: 0 0 25px #00f5e544;
+    transform: translateY(-2px);
+}
+
+.btn.outline {
+    background: transparent;
+    color: var(--cyan);
+}
+
+.hero {
+    min-height: 650px;
+    padding: 100px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.tag {
+    font: 12px "Share Tech Mono", monospace;
+    color: var(--cyan);
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font: 900 clamp(45px, 7vw, 85px)/1.1 Orbitron, sans-serif;
+}
+
+h1 span {
+    color: var(--cyan);
+}
+
+.hero p {
+    max-width: 550px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin: 25px 0 35px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.preview {
+    position: relative;
+}
+
+.preview img {
+    width: 100%;
+    display: block;
+    border: 1px solid #00f5e544;
+    box-shadow: 0 0 45px #00f5e510;
+}
+
+.preview-label {
+    position: absolute;
+    bottom: -15px;
+    left: 20px;
+    background: #071019;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    padding: 10px 15px;
+    font: 12px "Share Tech Mono", monospace;
+}
+
+section {
+    padding: 90px 7%;
+    max-width: 1450px;
+    margin: auto;
+}
+
+.section-tag {
+    color: var(--cyan);
+    font: 12px "Share Tech Mono", monospace;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font: 700 clamp(28px, 4vw, 43px) Orbitron, sans-serif;
+    margin-bottom: 20px;
+}
+
+.section-desc {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 650px;
+    margin-bottom: 40px;
+}
+
+.versions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.version {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 30px;
+    transition: .2s;
+}
+
+.version:hover {
+    border-color: var(--cyan);
+}
+
+.version small {
+    color: var(--cyan);
+    font: 12px "Share Tech Mono", monospace;
+}
+
+.version h3 {
+    font: 700 30px Orbitron, sans-serif;
+    margin: 20px 0;
+}
+
+.version p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 30px;
+    transition: .2s;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+    border-color: var(--cyan);
+}
+
+.feature .number {
+    color: var(--cyan);
+    font: 13px "Share Tech Mono", monospace;
+}
+
+.feature h3 {
+    margin: 20px 0 12px;
+}
+
+.feature p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.showcase {
+    max-width: none;
+    background: #07111a;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.showcase-inner {
+    max-width: 1300px;
+    margin: auto;
+}
+
+.showcase img {
+    width: 100%;
+    border: 1px solid #00f5e544;
+    display: block;
+}
+
+.team {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.person {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 35px;
+}
+
+.person small {
+    color: var(--cyan);
+    font: 12px "Share Tech Mono", monospace;
+}
+
+.person h3 {
+    font: 700 27px Orbitron, sans-serif;
+    margin: 20px 0;
+}
+
+.person p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.download {
+    text-align: center;
+    background: radial-gradient(ellipse at center, #00f5e511, transparent 60%);
+}
+
+.download p {
+    color: var(--muted);
+    margin: 25px 0;
+}
+
+footer {
+    border-top: 1px solid var(--line);
+    padding: 35px 7%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: var(--muted);
+    font: 12px "Share Tech Mono", monospace;
+}
+
+footer span {
+    color: var(--cyan);
+}
+
+@media(max-width: 850px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .features {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .links {
+        display: none;
+    }
+}
+
+@media(max-width: 550px) {
+    .features,
+    .versions,
+    .team {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 70px 5%;
+    }
+
+    .hero {
+        padding: 70px 5%;
+    }
+}
+
+
+.launch-date {
+    max-width: 1100px;
+    margin: 0 auto 25px;
+    padding: 42px 7%;
+    text-align: center;
+    border: 1px solid #00f5e566;
+    background: linear-gradient(120deg, #07111a, #0a1c2a, #07111a);
+    box-shadow: 0 0 35px #00f5e511;
+}
+.launch-date .section-tag { margin-bottom: 15px; }
+.launch-date h2 {
+    font: 900 clamp(30px, 5vw, 56px) Orbitron, sans-serif;
+    color: var(--cyan);
+    text-shadow: 0 0 22px #00f5e555;
+}
+.launch-date p {
+    color: var(--muted);
+    margin-top: 14px;
+    font: 13px "Share Tech Mono", monospace;
+}
+@media(max-width: 550px) {
+    .launch-date { margin: 0 5% 20px; padding: 35px 5%; }
+}
+
+</style>
+
+<style id="painclient-upgrade-css">
+.pc-upgrade-controls{position:fixed;right:18px;bottom:18px;z-index:9999;display:flex;gap:8px;flex-wrap:wrap}
+.pc-toggle,.pc-discord{background:#071116;color:#7ff5ff;border:1px solid #00d9f5;border-radius:9px;padding:10px 13px;font:600 12px/1.2 system-ui;letter-spacing:.04em;cursor:pointer;box-shadow:0 0 16px #00d9f522}
+.pc-toggle:hover,.pc-discord:hover{background:#06252c;box-shadow:0 0 20px #00e5ff55}
+.pc-versions{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}
+.pc-version{border:1px solid #16414b;background:#09151b;color:#b9faff;border-radius:7px;padding:8px 12px;font:600 13px system-ui}
+.pc-downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0}
+.pc-download-card{background:#08141a;border:1px solid #0b6170;border-radius:12px;padding:20px;color:#d9faff}
+.pc-download-card h3{color:#65efff;margin-top:0}
+.pc-pending{display:inline-block;color:#ffc56b;border:1px solid #705125;border-radius:6px;padding:5px 8px;font-size:11px;font-weight:700}
+.pc-install{color:#b7d8dc;line-height:1.8}
+.pc-loader{width:26px;height:26px;border:3px solid #143b43;border-top-color:#00eaff;border-radius:50%;animation:pcspin .9s linear infinite;display:inline-block;vertical-align:middle;margin-right:8px}
+@keyframes pcspin{to{transform:rotate(360deg)}}
+.pc-credit{font-size:12px;color:#8aa8ad;text-align:center;margin:12px 0}
+@media(max-width:600px){.pc-upgrade-controls{left:10px;right:10px;bottom:10px;justify-content:center}.pc-toggle,.pc-discord{padding:9px 10px;font-size:11px}}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">PAIN<span>CLIENT</span></div>
+
+    <div class="links">
+        <a href="#versions">VERSIONS</a>
+        <a href="#features">FEATURES</a>
+        <a href="#showcase">SHOWCASE</a>
+        <a href="#team">TEAM</a>
+    </div>
+
+    <a href="#download" class="btn">GET CLIENT</a>
+</nav>
+
+<header class="hero">
+    <div>
+        <div class="tag">// THE NEXT LEVEL OF MINECRAFT</div>
+
+        <h1>PLAY YOUR<br><span>OWN WAY.</span></h1>
+
+        <p>
+            Meet PAINCLIENT — a custom Minecraft client
+            experience created for 6ixxpain and developed
+            by duckism7. A sleek launcher, a distinctive
+            look, and your game ready to launch.
+        </p>
+
+        <div class="buttons">
+            <a href="#download" class="btn">DOWNLOAD CLIENT</a>
+            <a href="#showcase" class="btn outline">VIEW SHOWCASE</a>
+        </div>
+    </div>
+
+    <div class="preview">
+        <img src="showcase.webp" alt="PAINCLIENT Launcher Screenshot">
+        <div class="preview-label">PAINCLIENT // v2.2.0</div>
+    </div>
+</header>
+
+<div class="launch-date" aria-label="PAINCLIENT launch date">
+    <div class="section-tag">// OFFICIAL LAUNCH</div>
+    <h2>COMING 1/12/27
+<section class="pc-launch-countdown" aria-label="Launch countdown" style="text-align:center;margin:26px auto;padding:22px;max-width:760px;background:#061219;border:1px solid #087486;border-radius:14px">
+  <div style="color:#00eaff;font-size:12px;letter-spacing:.18em;font-weight:700">PAINCLIENT // OFFICIAL LAUNCH</div>
+  <h2 style="margin:10px 0;color:#e8fdff">COUNTDOWN TO THE PAIN ERA</h2>
+  <div id="pc-countdown" style="font:700 clamp(22px,5vw,42px) ui-monospace,monospace;color:#6df4ff">Loading countdown…</div>
+  <p style="color:#8fb6bd;margin-bottom:0">January 12, 2027</p>
+</section>
+</h2>
+    <p>THE PAIN ERA STARTS SOON.</p>
+</div>
+
+<section id="versions">
+    <div class="section-tag">// COMPATIBILITY</div>
+    <h2 class="section-title">SUPPORTED VERSIONS<div class="pc-versions" aria-label="Minecraft compatibility versions"><span class="pc-version">1.21.2</span><span class="pc-version">1.21.3</span><span class="pc-version">1.21.4</span><span class="pc-version">1.21.5</span><span class="pc-version">1.21.6</span><span class="pc-version">1.21.7</span><span class="pc-version">1.21.8</span><span class="pc-version">1.21.9</span><span class="pc-version">1.21.10</span><span class="pc-version">1.21.11</span><span class="pc-version">26.1</span><span class="pc-version">26.2</span><span class="pc-version">26.3</span><span class="pc-version">26.4</span><span class="pc-version">26.4.1</span></div></h2>
+
+    <p class="section-desc">
+        Select your Minecraft version and get ready to play.
+    </p>
+
+    <div class="versions">
+        <div class="version">
+            <small>AVAILABLE VERSION</small>
+            <h3>1.21.2</h3>
+            <p>Minecraft Java Edition</p>
+        </div>
+
+        <div class="version">
+            <small>AVAILABLE VERSION</small>
+            <h3>26.4.1</h3>
+            <p>Minecraft Java Edition</p>
+        </div>
+    </div>
+</section>
+
+<section id="features">
+    <div class="section-tag">// BUILT FOR THE EXPERIENCE</div>
+    <h2 class="section-title">CLIENT FEATURES</h2>
+
+    <p class="section-desc">
+        A custom launcher with a sleek interface,
+        organized profiles, and a unique identity.
+    </p>
+
+    <div class="features">
+        <div class="feature">
+            <div class="number">01 / LAUNCH</div>
+            <h3>Quick Launch</h3>
+            <p>Launch your selected Minecraft profile from a dedicated launcher screen.</p>
+        </div>
+
+        <div class="feature">
+            <div class="number">02 / MODS</div>
+            <h3>Mod Support</h3>
+            <p>Browse and manage your client mods in one convenient place.</p>
+        </div>
+
+        <div class="feature">
+            <div class="number">03 / STYLE</div>
+            <h3>Custom Look</h3>
+            <p>A dark launcher theme with bright cyan accents and PAINCLIENT branding.</p>
+        </div>
+
+        <div class="feature">
+            <div class="number">04 / PROFILES</div>
+            <h3>Profiles</h3>
+            <p>Keep your launcher setups organized with dedicated profiles.</p>
+        </div>
+
+        <div class="feature">
+            <div class="number">05 / COSMETICS</div>
+            <h3>Skins & Capes</h3>
+            <p>Dedicated sections for your Minecraft skins and capes.</p>
+        </div>
+
+        <div class="feature">
+            <div class="number">06 / COMMUNITY</div>
+            <h3>Made for 6ixxpain</h3>
+            <p>A Minecraft client project built around the streamer and community.</p>
+        </div>
+    </div>
+</section>
+
+<section class="showcase" id="showcase">
+    <div class="showcase-inner">
+        <div class="section-tag">// FIRST LOOK</div>
+        <h2 class="section-title">THE PAINCLIENT LAUNCHER</h2>
+
+        <p class="section-desc">
+            Take a look at the launcher interface featuring
+            the duckism7 character preview and Fabric profile.
+        </p>
+
+        <img src="showcase.webp" alt="PAINCLIENT v2.2.0 Launcher Showcase">
+    </div>
+</section>
+
+<section id="team">
+    <div class="section-tag">// THE PEOPLE BEHIND IT</div>
+    <h2 class="section-title">BUILT BY THE TEAM</h2>
+
+    <div class="team">
+        <div class="person">
+            <small>DEVELOPER</small>
+            <h3>duckism7</h3>
+            <p>Building and developing the PAINCLIENT launcher and client project.</p>
+        </div>
+
+        <div class="person">
+            <small>CREATOR / STREAMER</small>
+            <h3>6ixxpain</h3>
+            <p>The streamer behind the project and its community-focused vision.</p>
+        </div>
+    </div>
+</section>
+
+<section class="download" id="download">
+    <div class="section-tag">// READY WHEN YOU ARE</div>
+    <h2 class="section-title">ENTER THE PAIN ERA.</h2>
+
+    <p>Download link coming soon. Follow 6ixxpain for release updates.</p>
+
+    <a href="#" class="btn"
+       onclick="alert('Official download link has not been added yet.'); return false;">
+       DOWNLOAD — COMING SOON
+    </a>
+</section>
+
+<footer>
+    <div>© 2026 <span>PAINCLIENT</span></div>
+    <div>DEVELOPED BY DUCKISM7 · FOR 6IXXPAIN</div>
+    <div>MINECRAFT IS A TRADEMARK OF MOJANG</div>
+</footer>
+
+
+<script>
+/* PAINCLIENT UI hover audio: a quiet synthetic cyan-tech tick.
+   Browsers require a user gesture before audio can start, so sound unlocks
+   after the visitor clicks or presses a key once. */
+(() => {
+    let audioContext = null;
+    let soundReady = false;
+    let lastSoundAt = 0;
+
+    function unlockSound() {
+        if (soundReady) return;
+        try {
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioContext.state === "suspended") audioContext.resume();
+            soundReady = true;
+        } catch (e) {
+            soundReady = false;
+        }
+    }
+
+    window.addEventListener("pointerdown", unlockSound, { once: true });
+    window.addEventListener("keydown", unlockSound, { once: true });
+
+    function playHoverTick() {
+        if (!soundReady || !audioContext || audioContext.state !== "running") return;
+        const now = performance.now();
+        if (now - lastSoundAt < 100) return;
+        lastSoundAt = now;
+
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, audioContext.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(620, audioContext.currentTime + 0.045);
+        gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.035, audioContext.currentTime + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.065);
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+        osc.start();
+        osc.stop(audioContext.currentTime + 0.07);
+    }
+
+    const hoverTargets = "a, button, .btn, .version, .feature, .person, .showcase img";
+    document.addEventListener("pointerover", event => {
+        const target = event.target.closest(hoverTargets);
+        if (!target || target.contains(event.relatedTarget)) return;
+        playHoverTick();
+    });
+})();
+</script>
+
+
+<section id="pc-downloads" style="max-width:1100px;margin:40px auto;padding:20px">
+  <p style="color:#00eaff;font-size:12px;letter-spacing:.16em;font-weight:700">// CLIENT BUILDS</p>
+  <h2>DOWNLOADS</h2>
+  <div class="pc-downloads">
+    <article class="pc-download-card"><h3>PAINCLIENT .jar</h3><p>Official client build</p><span class="pc-pending">RELEASE PENDING · 1/12/27</span><p>Download link will appear here when the developers publish an official file.</p><button class="pc-toggle" disabled style="opacity:.55;cursor:not-allowed">DOWNLOAD SOON</button></article>
+    <article class="pc-download-card"><h3>Installation Guide</h3><p>Java Edition / Mod Loader</p><ol class="pc-install"><li>Download the official .jar when released.</li><li>Check the release notes for the required loader and Minecraft version.</li><li>Place the file in the correct mods folder if the project uses a mod loader.</li><li>Launch the matching Minecraft profile and follow the project’s setup notes.</li></ol><p style="font-size:12px;color:#789da4">Final steps may change depending on the official build.</p></article>
+    <article class="pc-download-card"><h3>Project Status</h3><p><span class="pc-loader"></span>IN DEVELOPMENT</p><p>Builds and direct download links are not live yet.</p><span class="pc-pending">COMING 1/12/27</span></article>
+  </div>
+</section>
+
+<div class="pc-upgrade-controls">
+  <button class="pc-toggle" id="pc-tick-toggle" aria-pressed="false">COUNTDOWN SOUND: OFF</button>
+  <button class="pc-toggle" id="pc-music-toggle" aria-pressed="false">LO-FI MUSIC: OFF</button>
+  <a class="pc-discord" href="https://discord.gg/zXgvQpsZV" target="_blank" rel="noopener">JOIN DISCORD ↗</a>
+</div>
+<div class="pc-credit">Website made by prxst0n_</div>
+<script id="painclient-upgrade-js">
+(() => {
+  const target = new Date('2027-01-12T00:00:00');
+  const out = document.getElementById('pc-countdown');
+  const tickBtn = document.getElementById('pc-tick-toggle');
+  const musicBtn = document.getElementById('pc-music-toggle');
+  let tickOn = false, musicOn = false, ctx, tickTimer, musicTimer;
+  function countdown(){
+    if(!out) return;
+    const diff = Math.max(0, target - new Date());
+    const d = Math.floor(diff/86400000), h = Math.floor(diff/3600000)%24,
+          m = Math.floor(diff/60000)%60, s = Math.floor(diff/1000)%60;
+    out.textContent = diff ? `${d}D  ${String(h).padStart(2,'0')}H  ${String(m).padStart(2,'0')}M  ${String(s).padStart(2,'0')}S` : 'THE PAIN ERA IS HERE';
+    if(tickOn && diff) beep(880,.035);
+  }
+  function beep(freq=620,duration=.045){
+    try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+      const osc=ctx.createOscillator(), gain=ctx.createGain(); osc.type='sine';osc.frequency.value=freq;
+      gain.gain.setValueAtTime(.035,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);
+      osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration);
+    }catch(e){}
+  }
+  countdown(); setInterval(countdown,1000);
+  tickBtn.addEventListener('click',()=>{tickOn=!tickOn;tickBtn.textContent='COUNTDOWN SOUND: '+(tickOn?'ON':'OFF');tickBtn.setAttribute('aria-pressed',tickOn);if(tickOn)beep(880,.08)});
+  document.querySelectorAll('a,button,.pc-version').forEach(el=>el.addEventListener('mouseenter',()=>beep(520,.025)));
+  // A gentle original synthesized lo-fi-style loop (no external copyrighted audio).
+  musicBtn.addEventListener('click',()=>{
+    musicOn=!musicOn;musicBtn.textContent='LO-FI MUSIC: '+(musicOn?'ON':'OFF');musicBtn.setAttribute('aria-pressed',musicOn);
+    if(musicOn){ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();let step=0;
+      musicTimer=setInterval(()=>{if(!musicOn)return;const notes=[220,261.63,329.63,392,329.63,261.63];beep(notes[step%notes.length],.18);step++},520);
+    }else clearInterval(musicTimer);
+  });
+})();
+</script>
+
+</body>
+</html>
+
